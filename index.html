@@ -3,48 +3,102 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>MonirMyo | AI Answering for Missed Calls</title>
-<meta name="description" content="An AI assistant that answers your business's missed calls, takes messages, books visits and texts you right away.">
+<title>Monir Myo | I build tools for small businesses</title>
+<meta name="description" content="Monir Myo builds simple AI tools for small businesses: missed calls, appointments and car listings. Founder of USA Preservation.">
+<link rel="canonical" href="https://www.monirmyo.com/">
+<meta property="og:title" content="Monir Myo">
+<meta property="og:description" content="I build tools that take the busywork off small businesses.">
+<meta property="og:image" content="https://www.monirmyo.com/img/monir.jpg">
+<meta property="og:url" content="https://www.monirmyo.com/">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' fill='%23f4552b'/><path d='M6 25V7l10 11L26 7v18' fill='none' stroke='%23140d0a' stroke-width='5'/></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@75..125,400..800&display=swap">
 <style>
-  body{margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;color:#1d2330;background:#f6f7f9;line-height:1.55}
-  header{background:#14213d;color:#fff;padding:56px 20px 48px;text-align:center}
-  header h1{margin:0 0 10px;font-size:2.1rem}
-  header p{margin:0 auto;max-width:620px;font-size:1.15rem;opacity:.9}
-  main{max-width:860px;margin:0 auto;padding:36px 20px}
-  .grid{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(230px,1fr))}
-  .card{background:#fff;border-radius:12px;padding:20px;box-shadow:0 1px 3px rgba(0,0,0,.08)}
-  .card h3{margin:0 0 6px;font-size:1.05rem}
-  h2{margin:36px 0 12px}
-  ol li{margin-bottom:6px}
-  footer{text-align:center;color:#667;font-size:.9rem;padding:28px 20px 40px}
-  footer a{color:#667}
+:root{color-scheme:light;--hot:#f4552b;--ink:#140d0a;--soft:#5d4f48;--line:#e4dcd7}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth}
+body{margin:0;background:#fff;color:var(--ink);font:17px/1.55 Archivo,system-ui,sans-serif;overflow-x:clip}
+a{color:inherit;text-underline-offset:4px}
+a:focus-visible{outline:3px solid var(--ink);outline-offset:4px}
+h1,h2,h3,p{margin:0}
+h1,h2{font-stretch:112%;font-weight:750;line-height:1.05;letter-spacing:-.02em;text-wrap:balance}
+h1{font-size:clamp(34px,4.3vw,62px)}
+h2{font-size:clamp(28px,3.3vw,44px)}
+.in{padding-inline:max(5vw,20px,calc((100vw - 1240px)/2))}
+.hero{background:var(--hot);display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);min-height:min(760px,92vh)}
+.say{display:flex;flex-direction:column;justify-content:space-between;gap:48px;padding:28px 5vw 48px max(5vw,20px,calc((100vw - 1240px)/2))}
+nav{display:flex;flex-wrap:wrap;gap:4px 26px;align-items:center;font-weight:600}
+nav b{margin-right:auto;font-size:20px;font-stretch:112%}
+nav a{padding:11px 0;text-decoration:none}nav a:hover{text-decoration:underline}
+.say p{font-size:19px;max-width:34em;margin-top:22px}
+.go{display:flex;flex-wrap:wrap;gap:12px;margin-top:30px}
+.btn{display:inline-flex;align-items:center;min-height:50px;padding:0 24px;border:2px solid var(--ink);border-radius:4px;font-weight:650;text-decoration:none}
+.btn.on{background:var(--ink);color:#fff}
+.btn:hover{background:#fff;color:var(--ink)}
+.hero img{width:100%;height:100%;max-height:900px;object-fit:cover;object-position:50% 30%;display:block}
+section{padding-block:clamp(56px,7vw,96px)}
+.lead{max-width:36em;color:var(--soft);margin-top:14px;font-size:18px}
+.tools{list-style:none;margin:40px 0 0;padding:0;border-top:2px solid var(--ink)}
+.tools a{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr) auto;gap:8px 32px;align-items:center;padding:24px 0;border-bottom:1px solid var(--line);text-decoration:none}
+.tools h3{font-size:clamp(21px,2vw,27px);font-weight:700;line-height:1.2}
+.tools span{color:var(--soft)}
+.tools i{font-style:normal;font-weight:650;border-bottom:2px solid var(--hot)}
+.tools a:hover h3{text-decoration:underline;text-decoration-color:var(--hot)}
+.me{background:var(--ink);color:#fff}
+.me .in,.ask .in{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:32px 64px}
+.me p+p{margin-top:18px}.me p{font-size:19px;color:#f1e9e5;max-width:36em}
+.ask{background:var(--hot)}.ask p{font-size:19px;max-width:34em}
+footer{display:flex;flex-wrap:wrap;gap:8px 28px;padding-block:28px;font-size:15px}
+footer span{margin-right:auto}
+@media(max-width:820px){
+ .hero{grid-template-columns:minmax(0,1fr);min-height:0}.say{gap:36px;padding:16px 20px 36px}
+ nav{gap:4px 16px;font-size:16px}nav b{font-size:18px}
+ .hero img{height:auto;aspect-ratio:1/1;max-height:none}
+ .me .in,.ask .in,.tools a{grid-template-columns:minmax(0,1fr)}.tools i{justify-self:start}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 </style>
 </head>
 <body>
-<header>
-  <h1>Never miss a customer call again</h1>
-  <p>When you can't pick up, our AI assistant answers for your business, helps the caller, and texts you the details right away.</p>
+<header class="hero">
+  <div class="say">
+    <nav aria-label="Main"><b>Monir Myo</b><a href="#tools">Tools</a><a href="#about">About</a><a href="#contact">Contact</a></nav>
+    <div>
+      <h1>I build tools that take the busywork off small businesses.</h1>
+      <p>Missed calls, endless dialing, cars that take too long to list. I'm Monir Myo, founder of USA Preservation, and I make simple AI tools that handle that work.</p>
+      <div class="go"><a class="btn on" href="https://usapre.com">See the tools</a><a class="btn" href="#contact">Talk to me</a></div>
+    </div>
+  </div>
+  <img src="img/monir.jpg" width="1050" height="1169" alt="Monir Myo in a black jacket, facing the camera">
 </header>
 <main>
-  <div class="grid">
-    <div class="card"><h3>Answers missed calls</h3>Callers reach a friendly assistant that knows your services, hours and service area.</div>
-    <div class="card"><h3>Takes messages</h3>Name, number and what they need, with urgent jobs flagged first.</div>
-    <div class="card"><h3>Books visits</h3>Offers open time slots and books service visits as requests for you to confirm.</div>
-    <div class="card"><h3>Texts you instantly</h3>You get a text for every call, so you can call back fast.</div>
+<section id="tools" class="in">
+  <h2>What I've built</h2>
+  <p class="lead">Each one takes a repetitive job off your plate. Prices and details are on usapre.com.</p>
+  <ul class="tools">
+    <li><a href="https://usapre.com/voicemail-assistant.html"><h3>Voicemail Assistant</h3><span>For trades and repair shops. An AI assistant answers the calls you miss, takes the message and books the visit.</span><i>Take a look</i></a></li>
+    <li><a href="https://usapre.com/marketplace-car-lister.html"><h3>Marketplace Car Lister</h3><span>For car dealerships. Snap the car, type the miles, and the ad is written and ready to post.</span><i>Take a look</i></a></li>
+    <li><a href="https://usapre.com/appointment-setter.html"><h3>Appointment Setter</h3><span>For insurance agents. It books callers onto your calendar and lines up your leads. Early access.</span><i>Take a look</i></a></li>
+    <li><a href="https://usapre.com/callready.html"><h3>CallReady</h3><span>For Arabic speakers going for call center jobs. Practice the English interview out loud and get feedback.</span><i>Take a look</i></a></li>
+  </ul>
+</section>
+<section id="about" class="me"><div class="in">
+  <h2>Sales floor first, software second</h2>
+  <div>
+    <p>I'm from Cleveland, Ohio. I sold cars before I built anything for car dealers, so I know what a slow listing costs a salesperson.</p>
+    <p>I also teach English, and I make music as MoStyle.</p>
+    <p>Now I run USA Preservation, where I build these tools and set them up with the people who use them.</p>
   </div>
-
-  <h2>How it works</h2>
-  <ol>
-    <li>Keep your own phone number. Calls you don't answer forward to your assistant line.</li>
-    <li>The assistant talks with the caller and helps them.</li>
-    <li>You get a text summary and see every call in a simple phone app.</li>
-  </ol>
-
-  <h2>Built for local service businesses</h2>
-  <p>Repair shops, HVAC and refrigeration techs, restaurant equipment service, plumbers, electricians and other trades in Ohio and across the US.</p>
+</div></section>
+<section id="contact" class="ask"><div class="in">
+  <h2>What's eating up your day?</h2>
+  <div>
+    <p>Tell me what your business does and the one job you'd love to stop doing. If I have a tool for it, I'll show you. If I don't, I'll tell you that too.</p>
+    <div class="go"><a class="btn on" href="mailto:support@usapre.com?subject=Hi%20Monir">support@usapre.com</a></div>
+  </div>
+</div></section>
 </main>
-<footer>
-  &copy; 2026 MonirMyo &middot; <a href="privacy.html">Privacy policy</a>
-</footer>
+<footer class="in"><span>&copy; 2026 Monir Myo</span><a href="https://usapre.com">USA Preservation</a><a href="privacy.html">Privacy policy</a></footer>
 </body>
 </html>
